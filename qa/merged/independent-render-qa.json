@@ -1,0 +1,13 @@
+{
+  "verified_pages": 75621,
+  "verified_records": 26390,
+  "verified_body_tokens": 1422343,
+  "body_size_min": 13,
+  "body_size_max": 20,
+  "offsets": "PASS",
+  "record_spans": "PASS",
+  "glyph_bounds": "PASS",
+  "all_raw_bitmap_hashes": "PASS",
+  "source_token_order": "PASS",
+  "decoder": "Independent C"
+}

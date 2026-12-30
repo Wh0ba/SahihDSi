@@ -1,0 +1,59 @@
+{
+  "pages": 75621,
+  "books": 6,
+  "chapters": 337,
+  "records": 26390,
+  "source_body_tokens": 1422343,
+  "rendered_field_tokens": {
+    "book": 23,
+    "chapter": 1379,
+    "reference": 318296,
+    "id": 26390,
+    "kind": 16244,
+    "text": 1422343,
+    "title": 287796
+  },
+  "size_bytes": 479678332,
+  "page_index_bytes": 1209948,
+  "min_compressed_page": 3124,
+  "max_compressed_page": 8420,
+  "pages_sha256": "312f388c1af57a7664cadeadf35cf739c6fff67cb97a1f23e6e624bab601482b",
+  "index_sha256": "a6aa0a44932177d4cdff33619b499ef89d10203857b67449ad6b001f1abb1050",
+  "metadata_sha256": "41609b96a4420c2c3aea09e87b0c2b53fcfc5da4ac12a87de3c7031856e9b45f",
+  "source_sha256": "4f587cd7b8fe1972491ee18dfaf4e48c14cf8aa2a8f9c874d2b0b1ce4f9f1eca",
+  "segments_sha256": "c30ae424f7c5d58610ba489a903300fdb90c095278b9bc138f76e9788cf63a7b",
+  "lz10_roundtrip": "Original rendered and verified payloads preserved; independent merged verification required",
+  "source_token_mapping": "ALL remapped exact",
+  "segments": [
+    {
+      "source_corpus_sha256": "f0b6b74ae38105751ce53414e9a70f8e53ca63439a7c82fce5915e415fe7af59",
+      "source_pages_sha256": "4f948321dad1b84e53bd2659ac8b3b317cbd06d4511a49f42292d5061f78a5b7",
+      "source_index_sha256": "a80bb1fd16b8d297c18dbf6302e425e19de6568c037c79f68c750497ba9afaa6",
+      "first_page": 0,
+      "page_count": 58261,
+      "first_record_id": 1,
+      "record_count": 20791,
+      "first_book_id": 1,
+      "book_count": 2,
+      "first_chapter_id": 1,
+      "chapter_count": 157,
+      "page_data_offset": 0,
+      "page_data_size": 368612920
+    },
+    {
+      "source_corpus_sha256": "53a471eca36d4749ece72e156e9221a50808e927db03d835e48e39b290ee3532",
+      "source_pages_sha256": "65e3f9615ab4ba4a4234501d3b694b1c975e676373be9bff49acd7bac53362f3",
+      "source_index_sha256": "5308d079a369b1d7f11e20e3cbf97b77c2e42c7cdfc9490f5afd95dd34f6cfa7",
+      "first_page": 58261,
+      "page_count": 17360,
+      "first_record_id": 20792,
+      "record_count": 5599,
+      "first_book_id": 3,
+      "book_count": 4,
+      "first_chapter_id": 158,
+      "chapter_count": 180,
+      "page_data_offset": 368612920,
+      "page_data_size": 111065412
+    }
+  ]
+}

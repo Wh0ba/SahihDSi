@@ -1,0 +1,8 @@
+Python 3.12.16
+Pillow 13.0.0
+RAQM 0.11.0
+FreeType 2.14.3
+HarfBuzz 14.5.0
+FriBidi 1.0.16
+NumPy 2.3.5
+fontTools 4.61.1

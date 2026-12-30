@@ -1,0 +1,33 @@
+{
+  "pages": 58261,
+  "books": 2,
+  "chapters": 157,
+  "records": 20791,
+  "source_body_tokens": 1122280,
+  "rendered_field_tokens": {
+    "book": 4,
+    "chapter": 840,
+    "reference": 193489,
+    "id": 20791,
+    "kind": 10645,
+    "text": 1122280,
+    "title": 259518
+  },
+  "render_px": 20,
+  "metadata_px": 16,
+  "supersample": 2,
+  "size_bytes": 368612920,
+  "page_index_bytes": 932188,
+  "min_compressed_page": 3124,
+  "max_compressed_page": 8420,
+  "pages_sha256": "4f948321dad1b84e53bd2659ac8b3b317cbd06d4511a49f42292d5061f78a5b7",
+  "index_sha256": "a80bb1fd16b8d297c18dbf6302e425e19de6568c037c79f68c750497ba9afaa6",
+  "metadata_sha256": "c0773f9e382d5151c5666e080acb9aafbd38ac1bfcc0222030d597edd0457a8d",
+  "source_sha256": "f0b6b74ae38105751ce53414e9a70f8e53ca63439a7c82fce5915e415fe7af59",
+  "font_sha256": "2444788b85996d795f0db7e14f3f6bfc3ea1c985e391267db0269b9e40f3447d",
+  "raqm": "0.11.0",
+  "pillow": "13.0.0",
+  "lz10_roundtrip": "ALL",
+  "source_token_mapping": "ALL",
+  "preview_count": 7
+}

@@ -1,0 +1,18 @@
+0275AbuDawudSijistani.Sunan.Shamela0001726-ara1 entries 5284
+0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1 entries 5311
+0275AbuDawudSijistani.Sunan.JK000142-ara1 entries 5556
+abudawud Counter({'eligible': 3558, 'exact': 1904, 'Sahih': 1778, 'unmatched': 1014, 'orth_rejected': 640, 'Hasan Sahih': 126}) Counter({'0275AbuDawudSijistani.Sunan.Shamela0001726-ara1': 1859, '0275AbuDawudSijistani.Sunan.JK000142-ara1': 38, '0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1': 7})
+0273IbnMaja.Sunan.Shamela0001198-ara1 entries 4343
+0273IbnMaja.Sunan.ShamAY0033959-ara1 entries 5856
+0273IbnMaja.Sunan.JK000141-ara1 entries 4565
+ibnmajah Counter({'eligible': 2995, 'exact': 1692, 'Sahih': 1601, 'unmatched': 1102, 'orth_rejected': 201, 'Hasan Sahih': 91}) Counter({'0273IbnMaja.Sunan.ShamAY0033959-ara1': 1525, '0273IbnMaja.Sunan.Shamela0001198-ara1': 135, '0273IbnMaja.Sunan.JK000141-ara1': 32})
+0279Tirmidhi.Sunan.Shamela0001435-ara1 entries 3951
+0279Tirmidhi.Sunan.Shamela0007895-ara2 entries 3949
+0279Tirmidhi.Sunan.JK000140-ara1.completed entries 3976
+tirmidhi Counter({'eligible': 2642, 'unmatched': 2213, 'exact': 306, 'Sahih': 292, 'orth_rejected': 121, 'Hasan Sahih': 14, 'non_int': 2}) Counter({'0279Tirmidhi.Sunan.JK000140-ara1.completed': 267, '0279Tirmidhi.Sunan.Shamela0001435-ara1': 38, '0279Tirmidhi.Sunan.Shamela0007895-ara2': 1})
+0303Nasai.SunanSughra.Shamela0000829-ara1 entries 5768
+0303Nasai.SunanSughra.ShamAY0033998-ara1 entries 8253
+0303Nasai.SunanSughra.JK000130-ara1.mARkdown entries 5769
+nasai Counter({'eligible': 4596, 'unmatched': 2272, 'exact': 1697, 'Sahih': 1645, 'orth_rejected': 627, 'Hasan Sahih': 52}) Counter({'0303Nasai.SunanSughra.JK000130-ara1.mARkdown': 1679, '0303Nasai.SunanSughra.ShamAY0033998-ara1': 16, '0303Nasai.SunanSughra.Shamela0000829-ara1': 2})
+OUTPUT 5599 7076116 53a471eca36d4749ece72e156e9221a50808e927db03d835e48e39b290ee3532
+Supplement source stage reproduction byte-identical PASS

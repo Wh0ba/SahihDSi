@@ -1,0 +1,2 @@
+PASS native reader: 6 books, 337 chapters, 26390 entries, 75621 pages decoded
+PASS LZ10 and alternating bookmark fallback

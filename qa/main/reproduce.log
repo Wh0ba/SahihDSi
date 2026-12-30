@@ -1,0 +1,63 @@
+{
+  "source_commit": "4062e52abe3e15aa12ba492a6cdbd7da57706b3d",
+  "records": 20791,
+  "corpus_sha256": "f0b6b74ae38105751ce53414e9a70f8e53ca63439a7c82fce5915e415fe7af59",
+  "corpus_bytes": 19441454,
+  "sources": [
+    {
+      "source_uri": "0256Bukhari.Sahih.JK000110-ara1.completed",
+      "source_sha256": "69e95684acfde24171d29dd7ba43ff2c8f9b54ade5e3ab0a73899c06671082b7",
+      "source_bytes": 5524762,
+      "records": 11929,
+      "numbered_source_records": 7135,
+      "distinct_raw_numbers": 7124,
+      "repeated_number_occurrences": 11,
+      "counts_by_kind": {
+        "preface": 1,
+        "heading": 4059,
+        "context": 734,
+        "hadith": 7124,
+        "variant": 11
+      },
+      "chapter_count": 101,
+      "arabic_codepoints_preserved": 2309065,
+      "labels_complete_in_expected_ranges": true,
+      "outlier_labels": [],
+      "max_record_chars": 8401,
+      "missing_expected_numeric_labels": []
+    },
+    {
+      "source_uri": "0261Muslim.Sahih.JK000109-ara1",
+      "source_sha256": "32b8b949d80d22d3db81be52d8749bc191f12510c8afe19868589bc4b08605e8",
+      "source_bytes": 4560879,
+      "records": 8862,
+      "numbered_source_records": 7461,
+      "distinct_raw_numbers": 3029,
+      "repeated_number_occurrences": 4432,
+      "counts_by_kind": {
+        "preface": 11,
+        "heading": 1392,
+        "context": 5,
+        "hadith": 3022,
+        "variant": 4432
+      },
+      "chapter_count": 56,
+      "arabic_codepoints_preserved": 1919200,
+      "labels_complete_in_expected_ranges": false,
+      "outlier_labels": [
+        "291429132913",
+        "293429352935"
+      ],
+      "max_record_chars": 17527,
+      "missing_expected_numeric_labels": [
+        937,
+        1065,
+        1173,
+        1367,
+        1683,
+        1824
+      ]
+    }
+  ]
+}
+Main parser reproduces bundled corpus and verification summary byte-for-byte, PASS

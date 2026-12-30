@@ -1,0 +1,3 @@
+PASS 20791 unique reader records; each exact cleaned source span verified; no displayable source-body line omitted or duplicated
+Counts: {'preface': 12, 'heading': 5451, 'context': 739, 'hadith': 10146, 'variant': 4443}
+SHA256 f0b6b74ae38105751ce53414e9a70f8e53ca63439a7c82fce5915e415fe7af59

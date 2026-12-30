@@ -1,0 +1,80 @@
+{
+  "counts": {
+    "abudawud": {
+      "eligible": 3558,
+      "exact": 1904,
+      "Hasan Sahih": 126,
+      "Sahih": 1778,
+      "unmatched": 1014,
+      "orth_rejected": 640,
+      "source_counts": {
+        "0275AbuDawudSijistani.Sunan.Shamela0001726-ara1": 1859,
+        "0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1": 7,
+        "0275AbuDawudSijistani.Sunan.JK000142-ara1": 38
+      }
+    },
+    "ibnmajah": {
+      "eligible": 2995,
+      "exact": 1692,
+      "Sahih": 1601,
+      "unmatched": 1102,
+      "orth_rejected": 201,
+      "Hasan Sahih": 91,
+      "source_counts": {
+        "0273IbnMaja.Sunan.Shamela0001198-ara1": 135,
+        "0273IbnMaja.Sunan.ShamAY0033959-ara1": 1525,
+        "0273IbnMaja.Sunan.JK000141-ara1": 32
+      }
+    },
+    "tirmidhi": {
+      "eligible": 2642,
+      "unmatched": 2213,
+      "exact": 306,
+      "Sahih": 292,
+      "orth_rejected": 121,
+      "Hasan Sahih": 14,
+      "non_int": 2,
+      "source_counts": {
+        "0279Tirmidhi.Sunan.JK000140-ara1.completed": 267,
+        "0279Tirmidhi.Sunan.Shamela0001435-ara1": 38,
+        "0279Tirmidhi.Sunan.Shamela0007895-ara2": 1
+      }
+    },
+    "nasai": {
+      "eligible": 4596,
+      "exact": 1697,
+      "Sahih": 1645,
+      "unmatched": 2272,
+      "orth_rejected": 627,
+      "Hasan Sahih": 52,
+      "source_counts": {
+        "0303Nasai.SunanSughra.ShamAY0033998-ara1": 16,
+        "0303Nasai.SunanSughra.JK000130-ara1.mARkdown": 1679,
+        "0303Nasai.SunanSughra.Shamela0000829-ara1": 2
+      }
+    }
+  },
+  "total": 5599,
+  "output_sha256": "53a471eca36d4749ece72e156e9221a50808e927db03d835e48e39b290ee3532",
+  "grade_repo_commit": "df57907be35291c91ad6a6691180e22ca9920784",
+  "grade_repo_editions": {
+    "ara-abudawud.json": "216139c5f40a8147e700d62ffa3b5b2fe45d0e034f86941a193c598c10056189",
+    "ara-ibnmajah.json": "b406e6be81588ab0ec1ddbed32f5fd95bbcdda242c460d88331e82eb5c2bc0aa",
+    "ara-nasai.json": "c705983c19bb089c87cd6531aff609bd94d862183ed0859115b0ff991826a956",
+    "ara-tirmidhi.json": "408028cd56329ed78edbe3ad443beb96b58e16c3e5bd49f9bc7b0eac77c8820f"
+  },
+  "text_sources": {
+    "0273IbnMaja.Sunan.JK000141-ara1": "657694d7a863460a53339a429399b54ad0a7c4c564e53e50d847aaab401290f2",
+    "0273IbnMaja.Sunan.ShamAY0033959-ara1": "d21912e7f7b75ba3c7fad5e38269bf4508000b9f575fc93697dbd71b8ff96457",
+    "0273IbnMaja.Sunan.Shamela0001198-ara1": "a8ca427804457198efc8cb516bb5ad91da500a9d8fe1a697a7e11e5239a07782",
+    "0275AbuDawudSijistani.Sunan.JK000142-ara1": "94d6fe547384efd2f8b369879775f617cb6283053482dc672ff04fbb5454292e",
+    "0275AbuDawudSijistani.Sunan.ShamAY0033960-ara1": "f1912632e2053e600c1416bed4d7b16aa05f5b033fa3f5f3b5ce91fdda53166d",
+    "0275AbuDawudSijistani.Sunan.Shamela0001726-ara1": "f153a439d58e7fbeded321cd6ba9cba3b5402c5d3b3286ca3dde9b620d6feef6",
+    "0279Tirmidhi.Sunan.JK000140-ara1.completed": "5bc99d3d942ceaa729a83c11389016d940ae11fb0b641a4e012c743f9e44b647",
+    "0279Tirmidhi.Sunan.Shamela0001435-ara1": "965e8032d319ca639eebeac0f213a154acb379e3faaf49fd9a46b1f9289ec6e2",
+    "0279Tirmidhi.Sunan.Shamela0007895-ara2": "8ac7c1a66705c26ab2c968a691c885c008735def6d748995e747dee44375f270",
+    "0303Nasai.SunanSughra.JK000130-ara1.mARkdown": "5afdd931303a85babd351afd72063cad455327b13263f16c5de2f6df5f30a4d1",
+    "0303Nasai.SunanSughra.ShamAY0033998-ara1": "3a744e510487087e6a53320900a96a6fdd6851e886b5244a9b49d5cc6d151957",
+    "0303Nasai.SunanSughra.Shamela0000829-ara1": "be25ffbca47a4274c181e8955c1f91e5abaeabcebb826c0ef1997650ea27c50c"
+  }
+}
