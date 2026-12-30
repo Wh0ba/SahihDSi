@@ -1,0 +1,84 @@
+5000/75621 pages, 21779 unique components, atlas 4.37 MiB, commands 2.05 MiB, elapsed 1.3s
+10000/75621 pages, 33743 unique components, atlas 7.11 MiB, commands 4.08 MiB, elapsed 2.0s
+15000/75621 pages, 44771 unique components, atlas 9.74 MiB, commands 6.20 MiB, elapsed 2.8s
+20000/75621 pages, 53921 unique components, atlas 12.00 MiB, commands 8.34 MiB, elapsed 3.7s
+25000/75621 pages, 62459 unique components, atlas 14.13 MiB, commands 10.43 MiB, elapsed 4.5s
+30000/75621 pages, 68959 unique components, atlas 15.74 MiB, commands 12.50 MiB, elapsed 5.3s
+35000/75621 pages, 74752 unique components, atlas 17.23 MiB, commands 14.68 MiB, elapsed 6.2s
+40000/75621 pages, 78405 unique components, atlas 18.22 MiB, commands 16.80 MiB, elapsed 6.9s
+45000/75621 pages, 82214 unique components, atlas 19.23 MiB, commands 18.94 MiB, elapsed 7.8s
+50000/75621 pages, 86006 unique components, atlas 20.23 MiB, commands 21.05 MiB, elapsed 8.6s
+55000/75621 pages, 89574 unique components, atlas 21.18 MiB, commands 23.16 MiB, elapsed 9.6s
+60000/75621 pages, 93456 unique components, atlas 22.21 MiB, commands 25.30 MiB, elapsed 10.5s
+65000/75621 pages, 96160 unique components, atlas 22.97 MiB, commands 27.43 MiB, elapsed 11.2s
+70000/75621 pages, 98376 unique components, atlas 23.61 MiB, commands 29.55 MiB, elapsed 11.9s
+75000/75621 pages, 100337 unique components, atlas 24.17 MiB, commands 31.73 MiB, elapsed 12.8s
+75621/75621 pages, 100599 unique components, atlas 24.24 MiB, commands 32.00 MiB, elapsed 12.9s
+{
+  "pages": 75621,
+  "books": 6,
+  "chapters": 337,
+  "records": 26390,
+  "source_body_tokens": 1422343,
+  "rendered_field_tokens": {
+    "book": 23,
+    "chapter": 1379,
+    "reference": 318296,
+    "id": 26390,
+    "kind": 16244,
+    "text": 1422343,
+    "title": 287796
+  },
+  "size_bytes": 33556464,
+  "page_index_bytes": 1209948,
+  "min_compressed_page": 3124,
+  "max_compressed_page": 8420,
+  "pages_sha256": "0c5d18b8f18c25a917605e278c73b8c27bd3ae55aefbd767054f9291efcbec01",
+  "index_sha256": "7fff5db08a351702b8d4aae85279416df7143f42d5ae6482a014bb290c07cace",
+  "metadata_sha256": "41609b96a4420c2c3aea09e87b0c2b53fcfc5da4ac12a87de3c7031856e9b45f",
+  "source_sha256": "4f587cd7b8fe1972491ee18dfaf4e48c14cf8aa2a8f9c874d2b0b1ce4f9f1eca",
+  "segments_sha256": "c30ae424f7c5d58610ba489a903300fdb90c095278b9bc138f76e9788cf63a7b",
+  "lz10_roundtrip": "Original rendered and verified payloads preserved; independent merged verification required",
+  "source_token_mapping": "ALL remapped exact",
+  "segments": [
+    {
+      "source_corpus_sha256": "f0b6b74ae38105751ce53414e9a70f8e53ca63439a7c82fce5915e415fe7af59",
+      "source_pages_sha256": "4f948321dad1b84e53bd2659ac8b3b317cbd06d4511a49f42292d5061f78a5b7",
+      "source_index_sha256": "a80bb1fd16b8d297c18dbf6302e425e19de6568c037c79f68c750497ba9afaa6",
+      "first_page": 0,
+      "page_count": 58261,
+      "first_record_id": 1,
+      "record_count": 20791,
+      "first_book_id": 1,
+      "book_count": 2,
+      "first_chapter_id": 1,
+      "chapter_count": 157,
+      "page_data_offset": 0,
+      "page_data_size": 368612920
+    },
+    {
+      "source_corpus_sha256": "53a471eca36d4749ece72e156e9221a50808e927db03d835e48e39b290ee3532",
+      "source_pages_sha256": "65e3f9615ab4ba4a4234501d3b694b1c975e676373be9bff49acd7bac53362f3",
+      "source_index_sha256": "5308d079a369b1d7f11e20e3cbf97b77c2e42c7cdfc9490f5afd95dd34f6cfa7",
+      "first_page": 58261,
+      "page_count": 17360,
+      "first_record_id": 20792,
+      "record_count": 5599,
+      "first_book_id": 3,
+      "book_count": 4,
+      "first_chapter_id": 158,
+      "chapter_count": 180,
+      "page_data_offset": 368612920,
+      "page_data_size": 111065412
+    }
+  ],
+  "format": "ACMP v1 exact connected-component atlas",
+  "baseline_pages_sha256": "312f388c1af57a7664cadeadf35cf739c6fff67cb97a1f23e6e624bab601482b",
+  "baseline_index_sha256": "a6aa0a44932177d4cdff33619b499ef89d10203857b67449ad6b001f1abb1050",
+  "original_bitmap_fidelity": "each page byte-for-byte checked during component extraction; independent native decoder QA follows",
+  "atlas_components": 100599,
+  "commands_total": 6650796,
+  "max_commands_per_page": 170,
+  "atlas_bytes": 25419744,
+  "atlas_sha256": "a404783398d502466c451c4c9477350cd81f241f8f0408250511d9ae0a2c5e46"
+}

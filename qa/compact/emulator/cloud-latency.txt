@@ -1,0 +1,16 @@
+Compact ROM observed cloud melonDS UI page transitions (not real DSi):
+page 1->2: 111.5 ms
+page 2->1: 122.5 ms
+page 1->2: 117.8 ms
+page 2->1: 98.9 ms
+4 transitions: min 98.9 ms, median 114.6 ms, max 122.5 ms (includes GUI key transport and screenshot polling).
+page 32122->32123: 96.9 ms
+page 32123->32122: 92.3 ms
+page 32122->32123: 92.8 ms
+page 32123->32122: 107.0 ms
+4 transitions: min 92.3 ms, median 94.8 ms, max 107.0 ms (includes GUI key transport and screenshot polling).
+page 75619->75620: 110.3 ms
+page 75620->75619: 104.8 ms
+page 75619->75620: 91.6 ms
+page 75620->75619: 106.4 ms
+4 transitions: min 91.6 ms, median 105.6 ms, max 110.3 ms (includes GUI key transport and screenshot polling).

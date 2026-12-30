@@ -1,0 +1,32 @@
+Exact verified pages 1 elapsed 0.0
+Exact verified pages 10001 elapsed 1.9
+Exact verified pages 20001 elapsed 3.9
+Exact verified pages 30001 elapsed 5.9
+Exact verified pages 40001 elapsed 7.8
+Exact verified pages 50001 elapsed 9.7
+Exact verified pages 60001 elapsed 11.7
+Exact verified pages 70001 elapsed 13.7
+{
+  "pages_exact": 75621,
+  "records_preserved": 26390,
+  "source_body_tokens": 1422343,
+  "pixel_value_exact": "PASS all 1,858,461,696 packed bitmap bytes via original LZ10 decode and SHA per page",
+  "index_record_mapping": "PASS",
+  "atlas_validation": "PASS",
+  "command_bounds": "PASS",
+  "nonzero_overlap": "PASS",
+  "component_count": 100599,
+  "placement_count": 6650796,
+  "min_commands_per_page": 5,
+  "max_commands_per_page": 170,
+  "atlas_bytes": 25419744,
+  "page_command_bytes": 33556464,
+  "index_bytes": 1209948,
+  "total_data_bytes": 60186156,
+  "atlas_sha256": "a404783398d502466c451c4c9477350cd81f241f8f0408250511d9ae0a2c5e46",
+  "pages_sha256": "0c5d18b8f18c25a917605e278c73b8c27bd3ae55aefbd767054f9291efcbec01",
+  "index_sha256": "7fff5db08a351702b8d4aae85279416df7143f42d5ae6482a014bb290c07cace",
+  "original_pages_sha256": "312f388c1af57a7664cadeadf35cf739c6fff67cb97a1f23e6e624bab601482b",
+  "original_index_sha256": "a6aa0a44932177d4cdff33619b499ef89d10203857b67449ad6b001f1abb1050",
+  "decoder": "Independent C component blit + independent original LZ10"
+}

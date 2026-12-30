@@ -20,11 +20,12 @@ bool lz10(const uint8_t*src,size_t len,uint8_t*dst,size_t cap){
 }
 static long fsize(FILE*f){if(fseek(f,0,SEEK_END))return -1;return ftell(f);}
 static bool at(FILE*f,uint64_t offset,void*buf,size_t n){return offset<=LONG_MAX&&!fseek(f,(long)offset,SEEK_SET)&&fread(buf,1,n,f)==n;}
-void book_close(Book*b){if(b->index)fclose(b->index);if(b->pages)fclose(b->pages);if(b->nav)fclose(b->nav);if(b->labels)fclose(b->labels);if(b->numbers)fclose(b->numbers);memset(b,0,sizeof *b);}
+void book_close(Book*b){if(b->index)fclose(b->index);if(b->pages)fclose(b->pages);if(b->nav)fclose(b->nav);if(b->labels)fclose(b->labels);if(b->numbers)fclose(b->numbers);compact_close(&b->atlas);memset(b,0,sizeof *b);}
 bool book_open(Book*b,const char*idx,const char*pages,const char*nav,const char*labels,const char*numbers,uint32_t tag){
     memset(b,0,sizeof *b);b->index=fopen(idx,"rb");b->pages=fopen(pages,"rb");b->nav=fopen(nav,"rb");b->labels=fopen(labels,"rb");b->numbers=fopen(numbers,"rb");b->tag=tag;
     if(!b->index||!b->pages||!b->nav||!b->labels||!b->numbers)goto fail;
-    uint8_t head[20]; if(!at(b->index,0,head,12)||memcmp(head,"ARDI",4)||rd32(head+4)!=1)goto fail;
+    uint8_t head[20]; if(!at(b->index,0,head,12)||rd32(head+4)!=1)goto fail;
+    if(!memcmp(head,"ACDI",4))b->compact=true;else if(memcmp(head,"ARDI",4))goto fail;
     b->count=rd32(head+8); if(!b->count||b->count>PAGE_MAX||(uint64_t)fsize(b->index)!=12ull+16ull*b->count)goto fail;
     long n=fsize(b->pages); if(n<=0)goto fail;b->pages_size=(uint32_t)n;
     if(!at(b->nav,0,head,20)||memcmp(head,"ARNV",4)||rd32(head+4)!=1)goto fail;
@@ -34,6 +35,13 @@ bool book_open(Book*b,const char*idx,const char*pages,const char*nav,const char*
        (uint64_t)fsize(b->labels)!=(uint64_t)(b->books+b->chapters)*LABEL_BYTES)goto fail;
     if(!at(b->numbers,0,head,12)||memcmp(head,"ARNO",4)||rd32(head+4)!=1)goto fail;
     b->number_count=rd32(head+8);if(b->number_count>b->records||(uint64_t)fsize(b->numbers)!=12ull+12ull*b->number_count)goto fail;
+    if(b->compact){
+        char path[512];size_t base=0;const char*slash=strrchr(idx,'/');
+        if(slash)base=(size_t)(slash-idx)+1;
+        if(base+sizeof("atlas.bin")>sizeof(path))goto fail;
+        memcpy(path,idx,base);memcpy(path+base,"atlas.bin",sizeof("atlas.bin"));
+        if(!compact_open(&b->atlas,path))goto fail;
+    }
     return true;
 fail:book_close(b);return false;
 }
@@ -44,7 +52,7 @@ bool book_get_page(Book*b,uint32_t p,Page*out){
 }
 bool book_read(Book*b,uint32_t p,uint8_t*out,uint8_t*comp,Page*meta){
     if(!book_get_page(b,p,meta))return false;
-    return at(b->pages,meta->offset,comp,meta->size)&&lz10(comp,meta->size,out,PAGE_BYTES);
+    return at(b->pages,meta->offset,comp,meta->size)&&(b->compact?compact_decode(&b->atlas,comp,meta->size,out):lz10(comp,meta->size,out,PAGE_BYTES));
 }
 bool book_info(Book*b,uint32_t id,BookInfo*out){
     uint8_t r[16];if(!id||id>b->books||!at(b->nav,20ull+16ull*(id-1),r,sizeof r))return false;

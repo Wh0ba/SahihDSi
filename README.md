@@ -1,6 +1,14 @@
-# SahihDSi • offline Arabic hadith library
+# SahihDSi 1.1 Compact • offline Arabic hadith library
 
-A standalone Nintendo DSi homebrew reader for the complete selected OpenITI digital editions of Sahih al-Bukhari and Sahih Muslim, plus separately attributed and clearly labeled selections from the Four Sunan. No outside runtime data, account, network, music or audio. Launch the separately supplied .nds in DSi mode from a homebrew launcher. This repository is the full rebuildable source distribution. The verified .nds was built and tested separately; direct GitHub binary download is not yet provided.
+A standalone Nintendo DSi homebrew reader for the complete selected OpenITI digital editions of Sahih al-Bukhari and Sahih Muslim, plus separately attributed and clearly labeled selections from the Four Sunan. No outside runtime data, account, network, music or audio. Launch the separately supplied .nds in DSi mode from a homebrew launcher. This repository is the full rebuildable source distribution. The verified compact .nds is 62,144,512 bytes (59.27 MiB), SHA-256 932800e60360df30e7ebfc8cd542c215e83b026e06fe8c4e0389d4dee130655c. This source-only package excludes the ROM; the matching GitHub repository offers verified compressed ROM parts separately.
+
+## Verified NDS download
+
+[Download and reconstruct the compact ROM from the five verified GitHub parts](release/compact/README.md). No compiler is required if you only want to use the ROM.
+
+## Compact edition
+
+Native C composes the exact shaped Arabic ink-component masks at runtime from reusable atlas and placement records, retaining all diacritics/ligatures and layout **pixel-for-pixel** relative to the previous 482,844,672-byte release. This is a lossless native compositor, not a full runtime Unicode shaping engine. No entry, screen, page pixel, reference or navigation option was removed. Native host verification decoded 75,621 pages and independent verification compared all 1,858,461,696 packed image bytes. Actual melonDS 1.1 captured 56 complete top and bottom screen pairs: every pixel exactly matched the original ROM. Emulator restart and bookmark restore passed. Physical DSi/TWL-mode performance remains untested.
 
 ## Contents and scope
 
@@ -40,12 +48,14 @@ The optional fetch retrieves the four grade-reference editions via the exact pin
 Install a full BlocksDS 2.1.0 / Wonderful ARM GCC 16.2.0 environment using the pinned optional recipe in `repro/README.md`, or point the environment variables to an existing exact compatible SDK. No SDK binaries are bundled. On Linux with the environment configured:
 
 ```sh
-./rebuild.sh
+./rebuild_compact.sh
 ```
 
-This creates a **new** build directory `.build-merged/`. To specify a different unused directory, pass it as the first argument. Set `WORKERS=4` if the host has limited CPU/RAM. It independently renders main and supplemental corpus segments at the tested body size, verifies all page/index/text mapping, merges the exact page streams, compares deterministic hashes against the verified merged result, generates native navigation assets and compiles NitroFS into `.build-merged/SahihDSi/native/SahihDSi.nds`. Allow several GB free disk space and sufficient time for the 75,621 reading screens; generated work files may be safely archived separately after verification. It does not modify any physical DSi or SD card.
+This default is the 1.1 compact build; `rebuild.sh` is a compatibility alias. For the older full-page ROM source see [baseline source commit 2209faa](https://github.com/Wh0ba/SahihDSi/tree/2209faa5887a9cd3b2ee5530f34fe0793ae1c9cd).
 
-Review `native/README.md` for controls, native tests, save behavior and the low-memory reader design. See QA reports/logs for actual verified evidence. Physical DSi behavior and long-term save persistence need independent hardware trials; no guarantee of scholarly certification or error-free OCR is made. Final visible read-only edition details and grade assignments should be checked against printed reliable editions or qualified scholars when used for religious rulings.
+This creates a **new** build directory `.build-compact/`. To specify a different unused directory, pass it as the first argument. Set `WORKERS=4` if the host has limited CPU/RAM. It independently renders main and supplemental corpus segments at the tested body size, verifies all page/index/text mapping, merges the exact page streams, compares deterministic hashes against the verified merged result, then generates and independently verifies the lossless reusable component atlas, checks final compact hashes, generates native navigation assets and compiles NitroFS into `.build-compact/SahihDSi/native/SahihDSi.nds`. Allow several GB free disk space and sufficient time for the 75,621 reading screens; generated work files may be safely archived separately after verification. It does not modify any physical DSi or SD card.
+
+Review `native/README.md` for controls, native tests, save behavior and the low-memory reader design. See QA reports/logs under `qa/compact` and its emulator subfolder for exact release evidence; baseline QA remains under `qa/merged`. The one-command wrapper is supplied from the verified individual render/conversion/build steps; the complete wrapper has not been re-run from a fresh SDK installation. Physical DSi behavior and long-term save persistence need independent hardware trials; no guarantee of scholarly certification or error-free OCR is made. Final visible read-only edition details and grade assignments should be checked against printed reliable editions or qualified scholars when used for religious rulings.
 
 ## Rights
 

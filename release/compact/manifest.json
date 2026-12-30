@@ -1,0 +1,40 @@
+{
+  "format": "gzip parts in listed order",
+  "output": "SahihDSi.nds",
+  "bytes": 62144512,
+  "sha256": "932800e60360df30e7ebfc8cd542c215e83b026e06fe8c4e0389d4dee130655c",
+  "gzip_bytes": 31174682,
+  "gzip_sha256": "5c2aaf12a89fe797a8b1b178f49e353dad11224ffd85741aa286b3dc271bce2f",
+  "parts": [
+    {
+      "name": "SahihDSi.nds.gz.part01",
+      "bytes": 7340032,
+      "sha256": "7ec27cf2d5ba64ec768298413aa439c795c2dba2ca92d872e85416404591560f",
+      "git_blob_sha1": "b88608604b549b245dbfd60a0f61d75b31c550a9"
+    },
+    {
+      "name": "SahihDSi.nds.gz.part02",
+      "bytes": 7340032,
+      "sha256": "72d316bb2bfd5c21d252835a46d2dbd0f4eb9cd2eccfaf675d2321b624a7dc93",
+      "git_blob_sha1": "da33ddc0c5423591bfd78704f676608aea78bdcb"
+    },
+    {
+      "name": "SahihDSi.nds.gz.part03",
+      "bytes": 7340032,
+      "sha256": "5e7d469e1970a9eaccb51c9d94340ea421abc016b51d7c11ea79eb9218af168f",
+      "git_blob_sha1": "4268d4146406a60d7e7d90ab1234055eaa0150c4"
+    },
+    {
+      "name": "SahihDSi.nds.gz.part04",
+      "bytes": 7340032,
+      "sha256": "2889967a24256f5d0361d7acf8166cd8a14aa7ad8f03fbeb6a4f1233a75e33ba",
+      "git_blob_sha1": "b83b018418c47340a904e371cf33b4f04ac2b23d"
+    },
+    {
+      "name": "SahihDSi.nds.gz.part05",
+      "bytes": 1814554,
+      "sha256": "02d36cf72e90c21f438cf2b71ace4123f3dc3c1a83ed03f2e872f76d5c629d08",
+      "git_blob_sha1": "cbeb27fcb4c60545eb3809a2199415fc4842a8ea"
+    }
+  ]
+}

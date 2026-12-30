@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include "compact.h"
 #define PAGE_PIXELS (256u*192u)
 #define PAGE_BYTES (PAGE_PIXELS/2u)
 #define COMP_MAX (32u*1024u)
@@ -11,7 +12,7 @@
 #define LABEL_H 28u
 #define LABEL_BYTES (LABEL_W*LABEL_H/2u)
 typedef struct {uint32_t offset,size;uint16_t book,chapter;uint32_t record;} Page;
-typedef struct {FILE *index,*pages,*nav,*labels,*numbers;uint32_t count,books,chapters,records,pages_size,tag,number_count;} Book;
+typedef struct {FILE *index,*pages,*nav,*labels,*numbers;uint32_t count,books,chapters,records,pages_size,tag,number_count;bool compact;CompactAtlas atlas;} Book;
 typedef struct {uint32_t first_page,first_chapter,chapter_count,label;} BookInfo;
 typedef struct {uint32_t first_page,first_record,record_count,book,label;} ChapterInfo;
 typedef struct {uint32_t first_page,page_count,book,chapter;} RecordInfo;

@@ -1,0 +1,29 @@
+atlas.bin 25419744
+credits/0256Bukhari.Sahih.JK000110-ara1.yml 1529
+credits/0261Muslim.Sahih.JK000109-ara1.yml 705
+credits/Amiri-OFL.txt 4389
+credits/CC-BY-NC-SA-4.0.txt 20850
+credits/COMMIT.txt 41
+credits/DejaVu-font.txt 3859
+credits/Noto-font.txt 5208
+credits/PROVENANCE.md 7447
+credits/SUPPLEMENT-PROVENANCE.md 4937
+credits/corpus-hashes.txt 174
+credits/supplement-audit.json 3506
+credits/supplement-hadith-api-REFERENCES.md 2442
+credits/supplement-hadith-api-UNLICENSE.txt 1211
+credits/supplement-manifest.json 11106
+credits/verification.json 37795
+index.bin 1209948
+labels.bin 960400
+nav.bin 429096
+numbers.bin 189012
+pages.bin 33556464
+PASS exact packaged index.bin 7fff5db08a351702b8d4aae85279416df7143f42d5ae6482a014bb290c07cace
+PASS exact packaged pages.bin 0c5d18b8f18c25a917605e278c73b8c27bd3ae55aefbd767054f9291efcbec01
+PASS exact packaged nav.bin 112ec52765c4c9d6bcb51da053cd61e45d42d48f43c3bbddc3f70dfe0b2c2eaa
+PASS exact packaged labels.bin 847bccf0c9067cec1fa57d5eb3d025b5900696b3ea89d8845bbbb46b2bc3111e
+PASS exact packaged numbers.bin 2f9d93cb859a60aa53a7a19906049e5a709363bf21b0ca7b2d9325de3f8855d0
+PASS exact packaged atlas.bin a404783398d502466c451c4c9477350cd81f241f8f0408250511d9ae0a2c5e46
+PASS ROM unit code 0x2
+ROM 62144512 bytes 932800e60360df30e7ebfc8cd542c215e83b026e06fe8c4e0389d4dee130655c

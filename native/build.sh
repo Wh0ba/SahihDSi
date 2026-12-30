@@ -6,7 +6,7 @@ test -s ../data/index.bin
 test -s ../data/pages.bin
 test -s ../data/metadata.json
 mkdir -p nitrofs/credits
-for f in index.bin pages.bin; do
+for f in index.bin pages.bin atlas.bin; do
     rm -f "nitrofs/$f"
     ln "../data/$f" "nitrofs/$f" 2>/dev/null || cp "../data/$f" "nitrofs/$f"
 done

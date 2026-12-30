@@ -1,34 +1,82 @@
-# Arabic offline DSi reader (shared native code)
+# SahihDSi — lossless compact build
 
-This standalone Nintendo DSi reader is built separately for HisnDSi and SahihDSi using data from their own renderer outputs. It is not a modification of the Qur'an reader. The same low-memory reader handles a small collection or tens of thousands of source entries on DS/DSi hardware.
+This is the isolated compact native build of the original tested SahihDSi
+reader. All six collection names, 337 chapter groups, 26,390 source entries
+and 75,621 screen boundaries are unchanged. The full original raster image
+of every screen is exactly reconstructed (no font approximation, Unicode
+normalization, missing diacritics, omitted reports, or reduced resolution).
 
-## Controls
+## Controls and save compatibility
 
-- Right / R: previous screen; Left / L: next, consistent with right-to-left reading.
-- X: browse books (or topics when only one book); Y: browse chapters (or entries of current topic).
-- In browse lists: Up/Down one item, Left/L next four, Right/R previous four, Select last, Start first; A or tap opens. Book A opens chapter list; chapter A opens its first screen, Y opens its entry list. B goes back.
-- A saves a bookmark; B returns to bookmark. Select toggles night mode. Start opens More.
-- More options: day/night, browse current chapter entries, direct entry ordinal jump, about/source credits, find exact source number within current book, return.
-- Numeric keypad: enter entry ordinal or exact source label (depending on mode), tap Go; CLR/DEL clear/delete digits. Hardware without touch: Up/Down ±1, Left/Right ±10, L/R ±100, Select last, Y clears, A goes, B backs out.
-- Source-number lookup uses exact pure integer edition labels, scoped to current book and returns first matching occurrence; use app Entry ordinal to browse repeated-number variants and nonnumeric headings/context. No universal hadith numbering claim.
+Open the NDS through your usual DSi homebrew launcher. No external assets,
+network, accounts or audio are needed.
 
-The bottom screen displays a chapter/topic title, app entry ordinal, current screen part, total screens, navigation and status. The upper screen shows exact arranged Arabic text and source reference metadata as supplied by renderer. Navigation labels can ellipsize long titles; full original titles and references are maintained in record data and rendered heading screens.
+- Left/L: next screen; Right/R: previous (right-to-left reading).
+- X: select book; Y: browse chapters of current book. Chapter A opens first
+  screen, Y browses its entries. Touch rows/buttons supports the same actions.
+- A: save bookmark; B: return to bookmark; Select: day/night.
+- Start: more options, including numeric app entry jump and exact integer
+  source-number lookup scoped to current book (first occurrence for repeated
+  edition labels; browse entry ordinals for other variants and headings).
+- More > Jump by entry number: use numeric touch keypad, or D-pad ±1/±10 and
+  L/R ±100; Select selects the last entry. A opens, B returns.
+- Optional writable SD: automatic resume/bookmark is stored only in
+  `sd:/data/SahihDSiCompact/` or the equivalent FAT path. The old large-ROM
+  reader's save folder is not touched; prior bookmarks are not automatically
+  imported. Alternating checksummed settings slots are independently checked.
 
-## Persistence
+## What changed
 
-Works without writable SD. If an SD or FAT root is available, auto-resume uses two alternating 32-byte settings slots in `sd:/data/HisnDSi/` or `sd:/data/SahihDSi/` (FAT alternative permitted). Includes record checksum, index fingerprint, sequence and range validation; interrupted newest save can fall back to previous valid slot. No NAND mounting/writes, no other apps’ saves, no network, no music or audio. Physical power-loss atomicity is not guaranteed.
+The original ~460.5 MiB NDS encoded each 256x192 screen as an independent
+LZ10-compressed 4bpp bitmap. This variant stores an exact dictionary of
+8-connected nonzero bitmap components and their placements. All pixels are
+kept at the original antialiased 16 grayscale levels. There is no text
+shaping at runtime; source references and original Arabic remain as before.
 
-## Rebuild
+- `atlas.bin`: `ACMP` v1, little-endian u32 component count, then 12-byte
+  descriptors `<IIHH>`: absolute offset, packed byte length, width, height.
+  Payloads are tightly packed row-major 4bpp (even low nibble, odd high).
+- `index.bin`: `ACDI` v1 with the same 16-byte page rows as the full reader.
+- `pages.bin`: page record `<HH>` count, flags=0, followed by exactly
+  count×5 bytes: uint24LE component ID, uint8 x, uint8 y.
+- Decoder validates every offset, dimension, packed length, command count,
+  placement rectangle, and high component ID; max compositing reconstructs
+  exact pixels, including original frame rectangles.
+- Small file prefix is loaded in RAM (bounded at 2 MiB): all 1.2 MiB
+  descriptors + first 512 KiB frequent shape payload for this corpus.
+  Additional 128×2KiB small component and 4×24KiB large-mask caches are
+  bounded; if allocations fail, the decoder falls back to checked file reads.
+  No entire atlas or full corpus is allocated in RAM.
 
-Requires BlocksDS 2.1.0, Wonderful ARM GCC 16.2.0, Python 3 + Pillow RAQM for metadata font rendering, system Noto Naskh Arabic and DejaVu Sans fonts. The original article corpus and renderer must first produce `data/{pages.bin,index.bin,metadata.json}`. Set SDK PATH, BLOCKSDS, BLOCKSDSEXT, WONDERFUL_TOOLCHAIN then run `cd native && ./build.sh`. This generates navigational metadata, packs all text pages and source provenance/attribution into NitroFS, and compiles the native app. No runtime external data required. Keep original edition text and citations; do not silently invent references or grades.
+## Rebuild and verify
 
-Native page format `ARDI` + v1 + page count, 16-byte LE entries offset/size/book/chapter/record; 4bpp 256x192 LZ10. `ARNV` fixed-width indexed lists and `ARNO` sorted numeric source map are validated against every renderer page. Data structures are loaded lazily from NitroFS, not allocated as a 350-MiB in-RAM corpus. The static decoded page is 24,576 bytes and compressed buffer bounded to 32 KiB. Header/offset/length/identifier and LZ10 backreference guards reject malformed input safely.
+Needs BlocksDS 2.1.0 / Wonderful ARM GCC16.2.0; Python 3.10+, Pillow RAQM and
+fontTools for labels; pinned Amiri-Regular, Noto Naskh Arabic and DejaVu Sans
+fonts in project/native fonts directory or documented system paths.
+First produce exact component data using the project-level generator from
+the unchanged full-render pages and verified corpus. Place these files at
+`../data/{index.bin,pages.bin,atlas.bin,metadata.json,corpus.json}`, with
+the source/credit records exactly as in the full project.
+Then set WONDERFUL_TOOLCHAIN, BLOCKSDS, BLOCKSDSEXT and PATH and run:
 
-## Host QA
+    ./build.sh
 
-Compile the shared reader and save state host tests:
+This packs separate provenance and attribution notices (OpenITI
+CC BY-NC-SA 4.0 and the supplied supplementary grade-metadata notices),
+the source identity hashes, fonts' notices and all runtime data into
+the NDS. Keep the compact files private/noncommercial.
 
-    cc -O1 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -fsanitize=address,undefined -g source/book.c source/state.c tests/test_reader.c -o /tmp/ards-reader-test
-    ASAN_OPTIONS=detect_leaks=0 /tmp/ards-reader-test nitrofs/index.bin nitrofs/pages.bin nitrofs/nav.bin nitrofs/labels.bin nitrofs/numbers.bin
+Native tests:
 
-Tests decode every real page, validate mapping and all book/chapter/entry navigation, numeric source lookup and interrupted settings fallback. See application QA for actual melonDS evidence, not merely the compile or host tests. Physical DSi remains unverified until tested.
+    cc -O2 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -fsanitize=address,undefined -g source/book.c source/compact.c source/state.c tests/test_compact.c -o /tmp/ards-compact-guards
+    ASAN_OPTIONS=detect_leaks=0 /tmp/ards-compact-guards
+
+    cc -O2 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -fsanitize=address,undefined -g source/book.c source/compact.c source/state.c tests/test_reader.c -o /tmp/ards-compact-test
+    ASAN_OPTIONS=detect_leaks=0 /tmp/ards-compact-test nitrofs/index.bin nitrofs/pages.bin nitrofs/nav.bin nitrofs/labels.bin nitrofs/numbers.bin
+
+    cc -O2 -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror source/book.c source/compact.c source/state.c tests/test_exact.c -o /tmp/ards-compact-exact
+    /tmp/ards-compact-exact /path/to/full-reader/native/nitrofs nitrofs
+
+The latter compares every original LZ10-decoded page to the actual compact
+decoder output byte-for-byte. See separate emulator QA report; hardware
+DSi playback remains to be checked.

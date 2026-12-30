@@ -16,7 +16,7 @@ assert [x["id"] for x in records]==list(range(1,len(records)+1))
 assert books and chapters and records and len(books)<65536 and len(chapters)<65536
 idx=(a.data/"index.bin").read_bytes()
 magic,v,count=struct.unpack_from("<4sII",idx)
-assert magic==b"ARDI" and v==1 and len(idx)==12+count*16
+assert magic in (b"ARDI",b"ACDI") and v==1 and len(idx)==12+count*16
 pages=list(struct.iter_unpack("<IIHHI",idx[12:]))
 cursor=0
 for r in records:

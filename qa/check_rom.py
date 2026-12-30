@@ -32,7 +32,7 @@ with rompath.open('rb') as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as
     walk(0xf000,'')
     for name,(start,end) in sorted(files.items()):
         print(name,end-start)
-    for name in ['index.bin','pages.bin','nav.bin','labels.bin','numbers.bin']:
+    for name in ['index.bin','pages.bin','nav.bin','labels.bin','numbers.bin','atlas.bin']:
         assert name in files
         s,e=files[name]
         candidates=[root/'data'/name,root/'native'/'nitrofs'/name]
